@@ -177,14 +177,14 @@
   ],
   "heroSlides": [
     {
-      "productId": "maamoul-dossari",
       "tag": "SIGNATURE DARK BAKHOOR",
       "title": "Ma'amoul Dossari",
       "arabic": "معمول دوسري",
-      "description": "Hand-rolled bakhoor spheres steeped in aged oud oils, powdered sandalwood, and smoked resins—now available in NALA’s larger signature dark navy glass jar.",
       "priceLabel": "From 1,450 ETB",
-      "visualType": "dossari-jar",
-      "imageUrl": ""
+      "productId": "maamoul-dossari",
+      "imageUrl": "https://drive.google.com/thumbnail?id=19Z9zOoZgQClj4_5eDwqX6DwsW7uz54nX&sz=w1600",
+      "description": "Hand-rolled bakhoor spheres steeped in aged oud oils, powdered sandalwood, and smoked resins—now available in NALA’s larger signature dark navy glass jar.",
+      "visualType": "dossari-jar"
     },
     {
       "productId": "scented-mastic-gems",
