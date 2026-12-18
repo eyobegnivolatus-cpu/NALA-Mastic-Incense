@@ -165,7 +165,7 @@
 
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>PRODUCT REMOVED</span><span class="text-navy-ice">OK</span></div><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>COMMITTING CHANGES TO GITHUB...</span><span class="text-navy-ice">OK</span></div></div>
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>PRODUCT REMOVED</span><span class="text-navy-ice">OK</span></div><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>COMMITTING CHANGES TO GITHUB...</span><span class="text-navy-ice">OK</span></div><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>COMMITTING CHANGES TO GITHUB...</span><span class="text-navy-ice">OK</span></div></div>
 
   <!-- ===================================================================== -->
   <!-- VIEW 1: STOREFRONT (#store)                                           -->
@@ -670,7 +670,7 @@
           <!-- Live GitHub Sync Status Badge -->
           <div class="hidden sm:flex items-center gap-2 px-3 h-10 glass-panel text-[10px] uppercase tracking-[0.18em]">
             <span id="admin-sync-dot" class="w-2 h-2 bg-white inline-block"></span>
-            <span id="admin-sync-status" class="text-navy-ice">UNSAVED CHANGES</span>
+            <span id="admin-sync-status" class="text-navy-ice">CONNECTED</span>
           </div>
 
           <button onclick="pushToGitHub()" class="h-10 px-4 bg-white text-navy-abyss text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-navy-ice transition-colors">
@@ -685,7 +685,7 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10">
       <!-- Unsaved Changes / Sync Bar -->
-      <div id="admin-dirty-banner" class="mb-6 glass-panel border-l-4 border-l-white px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div id="admin-dirty-banner" class="mb-6 glass-panel border-l-4 border-l-white px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hidden">
         <span class="uppercase tracking-[0.16em] text-white">UNSAVED CHANGES — PUSH TO GITHUB TO PUBLISH LIVE</span>
         <span id="admin-last-synced" class="text-navy-steel text-[11px]"></span>
       </div>
@@ -794,11 +794,11 @@
             <div class="pt-4 border-t border-white/15 space-y-1 text-[11px]">
               <div class="flex justify-between">
                 <span class="text-navy-steel uppercase tracking-[0.16em]">Active File SHA:</span>
-                <span id="gh-sha-display" class="text-white font-mono text-[10px]">None</span>
+                <span id="gh-sha-display" class="text-white font-mono text-[10px]">719d95de57...</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-navy-steel uppercase tracking-[0.16em]">Last Sync:</span>
-                <span id="gh-last-sync-display" class="text-white">6:01:12 PM</span>
+                <span id="gh-last-sync-display" class="text-white">6:03:14 PM</span>
               </div>
             </div>
           </div>
@@ -854,7 +854,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 glass-panel p-6 space-y-4">
             <h2 class="font-serif text-2xl text-white border-b border-white/15 pb-3">Add / Edit Product</h2>
-            <input type="hidden" id="prod-id" value="nala-discovery-gift-box">
+            <input type="hidden" id="prod-id" value="">
             <div class="grid grid-cols-2 gap-3">
               <input id="prod-name" type="text" placeholder="Product Name" class="h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white">
               <input id="prod-arabic" type="text" placeholder="Arabic Name (e.g. نالا)" class="h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white">
