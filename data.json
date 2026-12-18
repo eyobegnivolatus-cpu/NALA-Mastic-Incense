@@ -32,11 +32,11 @@
   "products": [
     {
       "id": "maamoul-dossari",
-      "code": "NALA // 01",
+      "code": "NALA // ITEM",
       "name": "Ma'amoul Dossari",
       "arabic": "معمول دوسري",
       "category": "bakhoor",
-      "subtitle": "Spiced Oud & Dark Resin Glass Jar",
+      "subtitle": "250g Glass Jar",
       "notes": [
         "Aged Oud",
         "Sandalwood",
@@ -44,7 +44,7 @@
         "Cardamom"
       ],
       "description": "Hand-rolled bakhoor spheres steeped in aged oud oils, powdered sandalwood, and aromatic resins in a dark navy glass jar.",
-      "burnGuide": "Ignite natural charcoal inside your mabkhara until lightly ashed, then place one sphere for 35–45 minutes of rich diffusion.",
+      "burnGuide": "Warm gently using charcoal or an electric diffuser.",
       "variants": [
         {
           "label": "250g Glass Jar",
@@ -52,11 +52,11 @@
         },
         {
           "label": "500g Glass Jar",
-          "price": 2600
+          "price": 1850
         }
       ],
       "visualType": "dossari-jar",
-      "imageUrl": ""
+      "imageUrl": "https://drive.google.com/thumbnail?id=19Z9zOoZgQClj4_5eDwqX6DwsW7uz54nX&sz=w1600"
     },
     {
       "id": "scented-mastic-gems",
@@ -126,6 +126,52 @@
         }
       ],
       "visualType": "ceramic-burner",
+      "imageUrl": ""
+    },
+    {
+      "id": "dark-resin-bakhoor-shavings",
+      "code": "NALA // 05",
+      "name": "Dark Resin Bakhoor Shavings",
+      "arabic": "دقة بخور فاخرة",
+      "category": "bakhoor",
+      "subtitle": "150g Apothecary Jar",
+      "notes": [
+        "Ethiopian Frankincense",
+        "Agarwood Chips",
+        "Labdanum"
+      ],
+      "description": "Fine agarwood shavings cured with wild-harvested Ethiopian frankincense tears and dark botanical extracts.",
+      "burnGuide": "Sprinkle a pinch onto glowing charcoal for immediate aromatic lift.",
+      "variants": [
+        {
+          "label": "150g Apothecary Jar",
+          "price": 1350
+        }
+      ],
+      "visualType": "resin-shavings",
+      "imageUrl": ""
+    },
+    {
+      "id": "nala-discovery-gift-box",
+      "code": "NALA // 06",
+      "name": "NALA Discovery Gift Box",
+      "arabic": "طقم هدايا نالا",
+      "category": "burners",
+      "subtitle": "3-Piece Curated Set",
+      "notes": [
+        "Ma'amoul Dossari",
+        "Scented Mastic",
+        "IGNEUS / Burner"
+      ],
+      "description": "A complete 3-piece curated introduction to NALA’s signature formulations for gifting in Addis Ababa.",
+      "burnGuide": "Includes printed bilingual ritual guide card inside the presentation box.",
+      "variants": [
+        {
+          "label": "3-Piece Curated Set",
+          "price": 3400
+        }
+      ],
+      "visualType": "gift-box",
       "imageUrl": ""
     }
   ],
