@@ -524,7 +524,7 @@
 
             <label class="flex items-center gap-2.5 text-xs text-navy-ice cursor-pointer pt-1">
               <input id="gh-auto-sync" type="checkbox" checked onchange="saveGitHubConfig()" class="accent-white w-4 h-4" />
-              <span>Auto-sync changes to GitHub (debounced) &amp; keep saved locally until deleted</span>
+              <span>Auto-sync every change directly to GitHub</span>
             </label>
 
             <div class="flex flex-wrap gap-3 pt-2">
@@ -633,7 +633,7 @@
             <input id="prod-sizes" type="text" placeholder="Sizes (comma separated, e.g. 250g Jar, 500g Jar)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
             <input id="prod-notes" type="text" placeholder="Notes (comma separated, e.g. Aged Oud, Rose)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
             <div class="space-y-2">
-              <input id="prod-image" type="text" placeholder="Image URL (auto-filled on device upload)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
+              <input id="prod-image" type="text" placeholder="Google Drive URL or direct HTTPS image URL" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
               <div class="flex items-center gap-2">
                 <input id="prod-image-file" type="file" accept="image/*" onchange="handleDeviceImageUpload(this, 'prod-image', 'prod-upload-status', 'products')" class="block w-full text-[11px] text-navy-ice file:mr-3 file:h-9 file:px-3 file:border file:border-white/20 file:bg-navy-abyss file:text-white file:text-[10px] file:uppercase file:tracking-[0.16em] cursor-pointer" />
               </div>
@@ -669,7 +669,7 @@
               <input id="slide-product-id" type="text" placeholder="Linked Product ID" class="h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
             </div>
             <div class="space-y-2">
-              <input id="slide-image" type="text" placeholder="Custom Image URL (auto-filled on device upload)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
+              <input id="slide-image" type="text" placeholder="Google Drive URL or direct HTTPS image URL" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
               <div class="flex items-center gap-2">
                 <input id="slide-image-file" type="file" accept="image/*" onchange="handleDeviceImageUpload(this, 'slide-image', 'slide-upload-status', 'slides')" class="block w-full text-[11px] text-navy-ice file:mr-3 file:h-9 file:px-3 file:border file:border-white/20 file:bg-navy-abyss file:text-white file:text-[10px] file:uppercase file:tracking-[0.16em] cursor-pointer" />
               </div>
@@ -951,7 +951,6 @@
     // STATE MANAGEMENT
     // =========================================================================
     let storeData = JSON.parse(JSON.stringify(DEFAULT_STORE_DATA));
-    const STORE_STORAGE_KEY = 'nala_store_data_v1';
     let autoSyncTimer = null;
     let ghConfig = {
       owner: '',
@@ -964,23 +963,21 @@
       lastSynced: null
     };
 
-    function persistLocalStoreData() {
-      try {
-        localStorage.setItem(STORE_STORAGE_KEY, JSON.stringify(storeData));
-      } catch (_) {}
-    }
-
-    function loadLocalStoreData() {
-      try {
-        const raw = localStorage.getItem(STORE_STORAGE_KEY);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.products) && parsed.settings) {
-          storeData = parsed;
-          return true;
-        }
-      } catch (_) {}
-      return false;
+    // Convert Google Drive share links into direct embeddable image URLs
+    function normalizeImageUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return '';
+      // Match https://drive.google.com/file/d/<ID>/...
+      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w1600`;
+      }
+      // Match https://drive.google.com/open?id=<ID> or /uc?id=<ID> or /thumbnail?id=<ID>
+      const idMatch = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w1600`;
+      }
+      return url;
     }
     let isDirty = false;
     let isConnected = false;
@@ -1047,7 +1044,6 @@
 
     function markDirty() {
       isDirty = true;
-      persistLocalStoreData();
       updateSyncUI();
       renderAllStoreViews();
       scheduleAutoSync();
@@ -1284,7 +1280,6 @@
         ghConfig.lastSynced = new Date().toLocaleTimeString();
         isConnected = true;
         isDirty = false;
-        persistLocalStoreData();
         updateSyncUI();
         if (!silent) showToast('PUSHED & COMMITTED TO GITHUB');
       } catch (err) {
@@ -1489,10 +1484,11 @@
     }
 
     function renderProductVisual(type, imageUrl) {
-      if (imageUrl && imageUrl.trim()) {
+      const resolvedUrl = normalizeImageUrl(imageUrl);
+      if (resolvedUrl) {
         return `
           <div class="w-full h-60 bg-navy-abyss/70 border-b border-white/15 overflow-hidden relative">
-            <img src="${imageUrl}" alt="NALA Product" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <img src="${resolvedUrl}" alt="NALA Product" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div style="display:none" class="w-full h-full items-center justify-center text-[10px] uppercase tracking-[0.2em] text-navy-steel">NALA | نالا</div>
           </div>`;
       }
@@ -2005,7 +2001,7 @@
         burnGuide: 'Warm gently using charcoal or an electric diffuser.',
         variants,
         visualType: 'dossari-jar',
-        imageUrl: document.getElementById('prod-image').value.trim()
+        imageUrl: normalizeImageUrl(document.getElementById('prod-image').value)
       };
       const idx = storeData.products.findIndex(p => p.id === id);
       if (idx >= 0) storeData.products[idx] = item;
@@ -2070,7 +2066,7 @@
         arabic: document.getElementById('slide-arabic').value.trim(),
         priceLabel: document.getElementById('slide-price').value.trim(),
         productId: document.getElementById('slide-product-id').value.trim(),
-        imageUrl: document.getElementById('slide-image').value.trim(),
+        imageUrl: normalizeImageUrl(document.getElementById('slide-image').value),
         description: document.getElementById('slide-desc').value.trim(),
         visualType: 'dossari-jar'
       };
@@ -2184,7 +2180,6 @@
         });
       }
 
-      loadLocalStoreData();
       initSelectedVariants();
       loadGitHubConfigFromSession();
       renderAllStoreViews();
