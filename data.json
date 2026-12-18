@@ -16,17 +16,6 @@
       "ctaLink": "#collection",
       "showInBanner": true,
       "published": true
-    },
-    {
-      "id": "ann-2",
-      "title": "Winter Evening Tasting — Bole Studio",
-      "category": "EVENT",
-      "date": "2026-12-26",
-      "message": "Private fragrance layering session featuring IGNEUS Eau de Mist and wild Ethiopian frankincense resins.",
-      "ctaLabel": "VIEW RITUAL",
-      "ctaLink": "#ritual",
-      "showInBanner": false,
-      "published": true
     }
   ],
   "products": [
