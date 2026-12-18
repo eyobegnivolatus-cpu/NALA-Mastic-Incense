@@ -187,14 +187,14 @@
       "visualType": "dossari-jar"
     },
     {
-      "productId": "scented-mastic-gems",
       "tag": "SCENTED MASTIC",
       "title": "Scented Mastic Gems",
       "arabic": "مستكة معطرة",
-      "description": "Botanical mastic resin infused with fine perfume oils and molded into crisp geometric pieces for clean, low-smoke electric or charcoal warming.",
       "priceLabel": "From 950 ETB",
-      "visualType": "mastic-gems",
-      "imageUrl": ""
+      "productId": "scented-mastic-gems",
+      "imageUrl": "https://drive.google.com/thumbnail?id=10yQ4rRGorgJBiYdhI3bH_fm4AWYMY8pV&sz=w1600",
+      "description": "Botanical mastic resin infused with fine perfume oils and molded into crisp geometric pieces for clean, low-smoke electric or charcoal warming.",
+      "visualType": "dossari-jar"
     },
     {
       "productId": "igneus-eau-de-mist",
