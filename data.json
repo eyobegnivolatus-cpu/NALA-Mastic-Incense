@@ -1,1 +1,215 @@
-
+{
+  "settings": {
+    "phone": "+251911000000",
+    "whatsapp": "251911000000",
+    "instagram": "nala.incense",
+    "location": "Addis Ababa, Ethiopia"
+  },
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "Ma’amoul Dossari — Larger Glass Jar",
+      "category": "NEW PRODUCT",
+      "date": "2026-12-18",
+      "message": "Our signature spiced oud Ma’amoul Dossari is now available in a 500g apothecary glass jar for Addis Ababa delivery.",
+      "ctaLabel": "SHOP COLLECTION",
+      "ctaLink": "#collection",
+      "showInBanner": true,
+      "published": true
+    },
+    {
+      "id": "ann-2",
+      "title": "Winter Evening Tasting — Bole Studio",
+      "category": "EVENT",
+      "date": "2026-12-26",
+      "message": "Private fragrance layering session featuring IGNEUS Eau de Mist and wild Ethiopian frankincense resins.",
+      "ctaLabel": "VIEW RITUAL",
+      "ctaLink": "#ritual",
+      "showInBanner": false,
+      "published": true
+    }
+  ],
+  "products": [
+    {
+      "id": "maamoul-dossari",
+      "code": "NALA // 01",
+      "name": "Ma'amoul Dossari",
+      "arabic": "معمول دوسري",
+      "category": "bakhoor",
+      "subtitle": "Spiced Oud & Dark Resin Glass Jar",
+      "notes": [
+        "Aged Oud",
+        "Sandalwood",
+        "Smoked Resin",
+        "Cardamom"
+      ],
+      "description": "Hand-rolled bakhoor spheres steeped in aged oud oils, powdered sandalwood, and aromatic resins in a dark navy glass jar.",
+      "burnGuide": "Ignite natural charcoal inside your mabkhara until lightly ashed, then place one sphere for 35–45 minutes of rich diffusion.",
+      "variants": [
+        {
+          "label": "250g Glass Jar",
+          "price": 1450
+        },
+        {
+          "label": "500g Glass Jar",
+          "price": 2600
+        }
+      ],
+      "visualType": "dossari-jar",
+      "imageUrl": ""
+    },
+    {
+      "id": "scented-mastic-gems",
+      "code": "NALA // 02",
+      "name": "Scented Mastic Gems",
+      "arabic": "مستكة معطرة",
+      "category": "mastic",
+      "subtitle": "Acrylic & Glass Box",
+      "notes": [
+        "Chios Mastic",
+        "Damask Rose",
+        "White Musk",
+        "Iris"
+      ],
+      "description": "Botanical mastic resin infused with fine perfume oils and precision-cut into crisp geometric gems for clean, low-smoke warming.",
+      "burnGuide": "Warm 2–3 gems on a foil-lined dish over an electric diffuser or indirect heat.",
+      "variants": [
+        {
+          "label": "100g Acrylic Box",
+          "price": 950
+        },
+        {
+          "label": "200g Glass Box",
+          "price": 1750
+        }
+      ],
+      "visualType": "mastic-gems",
+      "imageUrl": ""
+    },
+    {
+      "id": "igneus-eau-de-mist",
+      "code": "NALA // 03",
+      "name": "IGNEUS Eau de Mist",
+      "arabic": "عطر إغنيوس",
+      "category": "mists",
+      "subtitle": "100ml Smoked Glass Atomizer",
+      "notes": [
+        "Smoky Oud",
+        "Bergamot",
+        "Black Pepper",
+        "Vetiver"
+      ],
+      "description": "A dry, nocturnal fragrance mist housed in a smoked navy-black glass atomizer. Formulated to layer with bakhoor smoke.",
+      "burnGuide": "Mist 20 cm from textiles or hair prior to incense fumigation for long-lasting sillage.",
+      "variants": [
+        {
+          "label": "100ml Atomizer",
+          "price": 1800
+        }
+      ],
+      "visualType": "igneus-bottle",
+      "imageUrl": ""
+    },
+    {
+      "id": "architectural-ceramic-mabkhara",
+      "code": "NALA // 04",
+      "name": "Architectural Ceramic Mabkhara",
+      "arabic": "مبخرة سيراميك",
+      "category": "burners",
+      "subtitle": "Matte White & Navy Glaze Burner",
+      "notes": [
+        "Matte White Ceramic",
+        "Deep Navy Glaze",
+        "Steel Insert"
+      ],
+      "description": "Sculptural matte-white and deep-navy glazed ceramic burner engineered with sharp proportions and a removable brushed steel bowl.",
+      "burnGuide": "Suitable for charcoal discs with bakhoor or foil-lined indirect mastic warming.",
+      "variants": [
+        {
+          "label": "Ceramic Burner",
+          "price": 2100
+        }
+      ],
+      "visualType": "ceramic-burner",
+      "imageUrl": ""
+    },
+    {
+      "id": "dark-resin-bakhoor-shavings",
+      "code": "NALA // 05",
+      "name": "Dark Resin Bakhoor Shavings",
+      "arabic": "دقة بخور فاخرة",
+      "category": "bakhoor",
+      "subtitle": "150g Apothecary Jar",
+      "notes": [
+        "Ethiopian Frankincense",
+        "Agarwood Chips",
+        "Labdanum"
+      ],
+      "description": "Fine agarwood shavings cured with wild-harvested Ethiopian frankincense tears and dark botanical extracts.",
+      "burnGuide": "Sprinkle a pinch onto glowing charcoal for immediate aromatic lift.",
+      "variants": [
+        {
+          "label": "150g Apothecary Jar",
+          "price": 1350
+        }
+      ],
+      "visualType": "resin-shavings",
+      "imageUrl": ""
+    },
+    {
+      "id": "nala-discovery-gift-box",
+      "code": "NALA // 06",
+      "name": "NALA Discovery Gift Box",
+      "arabic": "طقم هدايا نالا",
+      "category": "burners",
+      "subtitle": "3-Piece Curated Set",
+      "notes": [
+        "Ma'amoul Dossari",
+        "Scented Mastic",
+        "IGNEUS / Burner"
+      ],
+      "description": "A complete 3-piece curated introduction to NALA’s signature formulations for gifting in Addis Ababa.",
+      "burnGuide": "Includes printed bilingual ritual guide card inside the presentation box.",
+      "variants": [
+        {
+          "label": "3-Piece Curated Set",
+          "price": 3400
+        }
+      ],
+      "visualType": "gift-box",
+      "imageUrl": ""
+    }
+  ],
+  "heroSlides": [
+    {
+      "productId": "maamoul-dossari",
+      "tag": "SIGNATURE DARK BAKHOOR",
+      "title": "Ma'amoul Dossari",
+      "arabic": "معمول دوسري",
+      "description": "Hand-rolled bakhoor spheres steeped in aged oud oils, powdered sandalwood, and smoked resins—now available in NALA’s larger signature dark navy glass jar.",
+      "priceLabel": "From 1,450 ETB",
+      "visualType": "dossari-jar",
+      "imageUrl": ""
+    },
+    {
+      "productId": "scented-mastic-gems",
+      "tag": "SCENTED MASTIC",
+      "title": "Scented Mastic Gems",
+      "arabic": "مستكة معطرة",
+      "description": "Botanical mastic resin infused with fine perfume oils and molded into crisp geometric pieces for clean, low-smoke electric or charcoal warming.",
+      "priceLabel": "From 950 ETB",
+      "visualType": "mastic-gems",
+      "imageUrl": ""
+    },
+    {
+      "productId": "igneus-eau-de-mist",
+      "tag": "EAU DE MIST",
+      "title": "IGNEUS Eau de Mist",
+      "arabic": "إيجنيوس",
+      "description": "A nocturnal, smoky oud and bergamot room and linen mist housed in a smoked navy-black glass atomizer.",
+      "priceLabel": "1,800 ETB",
+      "visualType": "igneus-bottle",
+      "imageUrl": ""
+    }
+  ]
+}
