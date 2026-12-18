@@ -127,29 +127,6 @@
       ],
       "visualType": "ceramic-burner",
       "imageUrl": ""
-    },
-    {
-      "id": "dark-resin-bakhoor-shavings",
-      "code": "NALA // 05",
-      "name": "Dark Resin Bakhoor Shavings",
-      "arabic": "دقة بخور فاخرة",
-      "category": "bakhoor",
-      "subtitle": "150g Apothecary Jar",
-      "notes": [
-        "Ethiopian Frankincense",
-        "Agarwood Chips",
-        "Labdanum"
-      ],
-      "description": "Fine agarwood shavings cured with wild-harvested Ethiopian frankincense tears and dark botanical extracts.",
-      "burnGuide": "Sprinkle a pinch onto glowing charcoal for immediate aromatic lift.",
-      "variants": [
-        {
-          "label": "150g Apothecary Jar",
-          "price": 1350
-        }
-      ],
-      "visualType": "resin-shavings",
-      "imageUrl": ""
     }
   ],
   "heroSlides": [
