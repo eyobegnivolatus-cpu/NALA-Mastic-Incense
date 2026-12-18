@@ -60,11 +60,11 @@
     },
     {
       "id": "scented-mastic-gems",
-      "code": "NALA // 02",
+      "code": "NALA // ITEM",
       "name": "Scented Mastic Gems",
       "arabic": "مستكة معطرة",
       "category": "mastic",
-      "subtitle": "Acrylic & Glass Box",
+      "subtitle": "100g Acrylic Box",
       "notes": [
         "Chios Mastic",
         "Damask Rose",
@@ -72,7 +72,7 @@
         "Iris"
       ],
       "description": "Botanical mastic resin infused with fine perfume oils and precision-cut into crisp geometric gems for clean, low-smoke warming.",
-      "burnGuide": "Warm 2–3 gems on a foil-lined dish over an electric diffuser or indirect heat.",
+      "burnGuide": "Warm gently using charcoal or an electric diffuser.",
       "variants": [
         {
           "label": "100g Acrylic Box",
@@ -80,11 +80,11 @@
         },
         {
           "label": "200g Glass Box",
-          "price": 1750
+          "price": 1350
         }
       ],
-      "visualType": "mastic-gems",
-      "imageUrl": ""
+      "visualType": "dossari-jar",
+      "imageUrl": "https://drive.google.com/thumbnail?id=10yQ4rRGorgJBiYdhI3bH_fm4AWYMY8pV&sz=w1600"
     },
     {
       "id": "igneus-eau-de-mist",
