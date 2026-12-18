@@ -165,7 +165,7 @@
 
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>PRODUCT REMOVED</span><span class="text-navy-ice">OK</span></div></div>
 
   <!-- ===================================================================== -->
   <!-- VIEW 1: STOREFRONT (#store)                                           -->
@@ -281,26 +281,21 @@
         <div id="hero-carousel-viewport" class="glass-panel min-h-[430px] sm:min-h-[460px] grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden">
         <div class="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-white/15 bg-navy-abyss/60 flex flex-col justify-between p-8 sm:p-12">
           <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-navy-ice">
-            <span>02 / 03</span>
+            <span>01 / 03</span>
             <span>ADDIS ABABA, ETHIOPIA</span>
           </div>
           <div class="my-6 flex items-center justify-center">
             <div class="w-full max-w-sm border border-white/15 bg-navy-deep/50">
               
             <div class="w-full h-60 bg-navy-abyss/70 border-b border-white/15 flex flex-col items-center justify-center p-6 relative">
-              <div class="w-32 h-32 bg-white/10 backdrop-blur-md border border-white/30 flex items-center justify-center mb-3">
-                <div class="w-20 border border-white/30 bg-navy-abyss/90 py-2 px-1 text-center">
-                  <span class="block font-serif text-xs tracking-[0.22em] text-white">NALA</span>
-                  <span class="block font-arabic text-xs text-navy-ice">مستكة</span>
+              <div class="w-28 h-4 silver-steel"></div>
+              <div class="w-32 h-36 smoked-navy-glass border border-white/20 flex items-center justify-center p-3">
+                <div class="w-full border border-white/25 bg-navy-indigo/75 py-3 px-2 text-center">
+                  <span class="block font-serif text-base tracking-[0.22em] text-white">NALA</span>
+                  <span class="block text-[7px] uppercase tracking-[0.2em] text-navy-ice mt-0.5">MA'AMOUL DOSSARI</span>
                 </div>
               </div>
-              <div class="flex items-center gap-3">
-                <span class="w-3 h-3 bg-navy-indigo border border-white/40 rotate-45 inline-block"></span>
-                <span class="w-3 h-3 bg-navy-ice inline-block"></span>
-                <span class="w-3 h-3 bg-navy-royal border border-white/40 rotate-45 inline-block"></span>
-                <span class="w-3 h-3 bg-white inline-block"></span>
-              </div>
-              <span class="absolute bottom-3 left-4 text-[9px] uppercase tracking-[0.22em] text-navy-steel">BOTANICAL MASTIC</span>
+              <span class="absolute bottom-3 left-4 text-[9px] uppercase tracking-[0.22em] text-navy-steel">GLASS JAR</span>
             </div>
             </div>
           </div>
@@ -313,21 +308,21 @@
         <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between space-y-8">
           <div class="space-y-5">
             <div class="flex items-center gap-3">
-              <span class="px-2.5 py-1 bg-navy-abyss/80 border border-white/20 text-[10px] uppercase tracking-[0.22em] text-navy-ice">SCENTED MASTIC</span>
+              <span class="px-2.5 py-1 bg-navy-abyss/80 border border-white/20 text-[10px] uppercase tracking-[0.22em] text-navy-ice">SIGNATURE DARK BAKHOOR</span>
               <span class="text-white/25">|</span>
-              <span class="font-arabic text-xl text-white">مستكة معطرة</span>
+              <span class="font-arabic text-xl text-white">معمول دوسري</span>
             </div>
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.06]">Scented Mastic Gems</h1>
-            <p class="text-sm sm:text-base text-navy-ice leading-relaxed font-light max-w-lg">Botanical mastic resin infused with fine perfume oils and molded into crisp geometric pieces for clean, low-smoke electric or charcoal warming.</p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.06]">Ma'amoul Dossari</h1>
+            <p class="text-sm sm:text-base text-navy-ice leading-relaxed font-light max-w-lg">Hand-rolled bakhoor spheres steeped in aged oud oils, powdered sandalwood, and smoked resins—now available in NALA’s larger signature dark navy glass jar.</p>
           </div>
           <div class="space-y-6 pt-6 border-t border-white/15">
             <div class="flex items-baseline justify-between">
               <span class="text-[10px] uppercase tracking-[0.22em] text-navy-steel">PRICE (ETB)</span>
-              <span class="font-serif text-2xl sm:text-3xl text-white">From 950 ETB</span>
+              <span class="font-serif text-2xl sm:text-3xl text-white">From 1,450 ETB</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button onclick="addToCart('scented-mastic-gems')" class="h-12 px-6 bg-white text-navy-abyss text-xs uppercase tracking-[0.2em] font-semibold hover:bg-navy-ice transition-colors">ADD TO BAG</button>
-              <button onclick="openQuickView('scented-mastic-gems')" class="h-12 px-6 glass-card text-white text-xs uppercase tracking-[0.2em] font-medium">VIEW SPECS</button>
+              <button onclick="addToCart('maamoul-dossari')" class="h-12 px-6 bg-white text-navy-abyss text-xs uppercase tracking-[0.2em] font-semibold hover:bg-navy-ice transition-colors">ADD TO BAG</button>
+              <button onclick="openQuickView('maamoul-dossari')" class="h-12 px-6 glass-card text-white text-xs uppercase tracking-[0.2em] font-medium">VIEW SPECS</button>
             </div>
           </div>
         </div>
@@ -335,21 +330,21 @@
 
         <div id="carousel-indicators" class="grid gap-2 sm:gap-4 mt-6" style="grid-template-columns: repeat(3, minmax(0px, 1fr));">
           <button onclick="goToSlide(0)" class="text-left group focus:outline-none space-y-2">
-            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-navy-steel group-hover:text-navy-ice">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-white">
               <span>01</span>
               <span class="hidden sm:inline truncate ml-2">Ma'amoul Dossari</span>
             </div>
             <div class="w-full h-[2px] bg-white/15 overflow-hidden">
-              <div class="h-full bg-white w-0 "></div>
+              <div class="h-full bg-white slide-progress-active "></div>
             </div>
           </button>
           <button onclick="goToSlide(1)" class="text-left group focus:outline-none space-y-2">
-            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-white">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-navy-steel group-hover:text-navy-ice">
               <span>02</span>
               <span class="hidden sm:inline truncate ml-2">Scented Mastic Gems</span>
             </div>
             <div class="w-full h-[2px] bg-white/15 overflow-hidden">
-              <div class="h-full bg-white slide-progress-active "></div>
+              <div class="h-full bg-white w-0 "></div>
             </div>
           </button>
           <button onclick="goToSlide(2)" class="text-left group focus:outline-none space-y-2">
@@ -608,50 +603,6 @@
               </div>
               <button onclick="addToCart('architectural-ceramic-mabkhara')" class="h-10 px-5 bg-white text-navy-abyss text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-navy-ice">ADD TO BAG</button>
             </div>
-          </article>
-          <article class="glass-card flex flex-col justify-between">
-            <div>
-              <div class="px-6 py-3 border-b border-white/15 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-navy-ice">
-                <span>NALA // 05</span>
-                <span class="font-arabic text-sm text-white">دقة بخور فاخرة</span>
-              </div>
-              <div onclick="openQuickView('dark-resin-bakhoor-shavings')" class="cursor-pointer overflow-hidden">
-                
-            <div class="w-full h-60 bg-navy-abyss/70 border-b border-white/15 flex flex-col items-center justify-center p-6 relative">
-              <div class="w-40 h-32 bg-navy-indigo/80 backdrop-blur-md border border-white/30 flex flex-col items-center justify-center p-4">
-                <span class="font-serif text-xl tracking-[0.24em] text-white">NALA</span>
-                <span class="font-arabic text-base text-navy-ice mt-1">نالا</span>
-                <div class="w-12 h-[1px] bg-white/35 my-2"></div>
-                <span class="text-[7px] uppercase tracking-[0.24em] text-white">APOTHECARY</span>
-              </div>
-            </div>
-              </div>
-              <div class="p-6 space-y-4">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 onclick="openQuickView('dark-resin-bakhoor-shavings')" class="font-serif text-2xl text-white hover:text-navy-ice cursor-pointer">Dark Resin Bakhoor Shavings</h3>
-                    <p class="text-xs text-navy-ice mt-0.5">150g Apothecary Jar</p>
-                  </div>
-                  <button onclick="openQuickView('dark-resin-bakhoor-shavings')" class="text-[10px] uppercase tracking-[0.18em] text-white border border-white/25 px-2.5 py-1 hover:bg-white hover:text-navy-abyss shrink-0">NOTES</button>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 bg-navy-abyss/60 border border-white/15 text-[10px] uppercase tracking-[0.12em] text-navy-ice">Ethiopian Frankincense</span><span class="px-2 py-0.5 bg-navy-abyss/60 border border-white/15 text-[10px] uppercase tracking-[0.12em] text-navy-ice">Agarwood Chips</span><span class="px-2 py-0.5 bg-navy-abyss/60 border border-white/15 text-[10px] uppercase tracking-[0.12em] text-navy-ice">Labdanum</span>
-                </div>
-                <div class="grid grid-cols-1 border border-white/20">
-                  
-                    <button onclick="selectVariant('dark-resin-bakhoor-shavings', 0)" class="px-3 py-2 text-[11px] text-left  bg-white text-navy-abyss font-semibold">
-                      <span class="block truncate">150g Apothecary Jar</span>
-                    </button>
-                </div>
-              </div>
-            </div>
-            <div class="px-6 py-4 border-t border-white/15 bg-navy-abyss/50 flex items-center justify-between">
-              <div>
-                <span class="block text-[9px] uppercase tracking-[0.22em] text-navy-steel">PRICE (ETB)</span>
-                <span class="font-serif text-xl text-white font-medium">1,350 ETB</span>
-              </div>
-              <button onclick="addToCart('dark-resin-bakhoor-shavings')" class="h-10 px-5 bg-white text-navy-abyss text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-navy-ice">ADD TO BAG</button>
-            </div>
           </article></div>
     </section>
 
@@ -892,11 +843,11 @@
             <div class="pt-4 border-t border-white/15 space-y-1 text-[11px]">
               <div class="flex justify-between">
                 <span class="text-navy-steel uppercase tracking-[0.16em]">Active File SHA:</span>
-                <span id="gh-sha-display" class="text-white font-mono text-[10px]">None</span>
+                <span id="gh-sha-display" class="text-white font-mono text-[10px]">4ffbb7027c...</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-navy-steel uppercase tracking-[0.16em]">Last Sync:</span>
-                <span id="gh-last-sync-display" class="text-white">5:40:50 PM</span>
+                <span id="gh-last-sync-display" class="text-white">5:41:44 PM</span>
               </div>
             </div>
           </div>
@@ -1059,17 +1010,6 @@
           <div class="flex gap-2 shrink-0">
             <button onclick="editProduct('architectural-ceramic-mabkhara')" class="px-3 py-1.5 glass-card text-[10px] uppercase tracking-[0.16em]">EDIT</button>
             <button onclick="deleteProduct('architectural-ceramic-mabkhara')" class="px-3 py-1.5 border border-white/20 text-[10px] uppercase tracking-[0.16em] text-navy-ice hover:text-white">DEL</button>
-          </div>
-        </div>
-        <div class="glass-panel p-4 flex items-center justify-between gap-4">
-          <div class="min-w-0">
-            <span class="text-[10px] uppercase tracking-[0.18em] text-navy-steel">bakhoor</span>
-            <h4 class="font-serif text-xl text-white truncate">Dark Resin Bakhoor Shavings <span class="font-arabic text-base text-navy-ice">دقة بخور فاخرة</span></h4>
-            <p class="text-xs text-navy-ice">1,350 ETB</p>
-          </div>
-          <div class="flex gap-2 shrink-0">
-            <button onclick="editProduct('dark-resin-bakhoor-shavings')" class="px-3 py-1.5 glass-card text-[10px] uppercase tracking-[0.16em]">EDIT</button>
-            <button onclick="deleteProduct('dark-resin-bakhoor-shavings')" class="px-3 py-1.5 border border-white/20 text-[10px] uppercase tracking-[0.16em] text-navy-ice hover:text-white">DEL</button>
           </div>
         </div></div>
           </div>
@@ -1372,29 +1312,6 @@
         }
       ],
       "visualType": "ceramic-burner",
-      "imageUrl": ""
-    },
-    {
-      "id": "dark-resin-bakhoor-shavings",
-      "code": "NALA // 05",
-      "name": "Dark Resin Bakhoor Shavings",
-      "arabic": "دقة بخور فاخرة",
-      "category": "bakhoor",
-      "subtitle": "150g Apothecary Jar",
-      "notes": [
-        "Ethiopian Frankincense",
-        "Agarwood Chips",
-        "Labdanum"
-      ],
-      "description": "Fine agarwood shavings cured with wild-harvested Ethiopian frankincense tears and dark botanical extracts.",
-      "burnGuide": "Sprinkle a pinch onto glowing charcoal for immediate aromatic lift.",
-      "variants": [
-        {
-          "label": "150g Apothecary Jar",
-          "price": 1350
-        }
-      ],
-      "visualType": "resin-shavings",
       "imageUrl": ""
     }
   ],
