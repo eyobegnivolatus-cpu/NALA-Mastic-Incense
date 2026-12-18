@@ -165,7 +165,7 @@
 
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>PRODUCT REMOVED</span><span class="text-navy-ice">OK</span></div></div>
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>PRODUCT REMOVED</span><span class="text-navy-ice">OK</span></div><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>SLIDE SAVED (PUSH TO PUBLISH)</span><span class="text-navy-ice">OK</span></div></div>
 
   <!-- ===================================================================== -->
   <!-- VIEW 1: STOREFRONT (#store)                                           -->
@@ -281,22 +281,26 @@
         <div id="hero-carousel-viewport" class="glass-panel min-h-[430px] sm:min-h-[460px] grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden">
         <div class="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-white/15 bg-navy-abyss/60 flex flex-col justify-between p-8 sm:p-12">
           <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-navy-ice">
-            <span>03 / 03</span>
+            <span>02 / 03</span>
             <span>ADDIS ABABA, ETHIOPIA</span>
           </div>
           <div class="my-6 flex items-center justify-center">
             <div class="w-full max-w-sm border border-white/15 bg-navy-deep/50">
               
             <div class="w-full h-60 bg-navy-abyss/70 border-b border-white/15 flex flex-col items-center justify-center p-6 relative">
-              <div class="w-8 h-7 bg-navy-abyss border border-white/30"></div>
-              <div class="w-6 h-2 silver-steel"></div>
-              <div class="w-20 h-32 smoked-navy-glass border border-white/30 flex items-center justify-center p-2">
-                <div class="w-full border border-white/25 bg-navy-indigo/75 py-3 text-center">
-                  <span class="block font-arabic text-base text-white">نالا</span>
-                  <span class="block text-[7px] uppercase tracking-[0.22em] text-navy-ice mt-1">IGNEUS</span>
+              <div class="w-32 h-32 bg-white/10 backdrop-blur-md border border-white/30 flex items-center justify-center mb-3">
+                <div class="w-20 border border-white/30 bg-navy-abyss/90 py-2 px-1 text-center">
+                  <span class="block font-serif text-xs tracking-[0.22em] text-white">NALA</span>
+                  <span class="block font-arabic text-xs text-navy-ice">مستكة</span>
                 </div>
               </div>
-              <span class="absolute bottom-3 left-4 text-[9px] uppercase tracking-[0.22em] text-navy-steel">100ML ATOMIZER</span>
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 bg-navy-indigo border border-white/40 rotate-45 inline-block"></span>
+                <span class="w-3 h-3 bg-navy-ice inline-block"></span>
+                <span class="w-3 h-3 bg-navy-royal border border-white/40 rotate-45 inline-block"></span>
+                <span class="w-3 h-3 bg-white inline-block"></span>
+              </div>
+              <span class="absolute bottom-3 left-4 text-[9px] uppercase tracking-[0.22em] text-navy-steel">BOTANICAL MASTIC</span>
             </div>
             </div>
           </div>
@@ -309,21 +313,21 @@
         <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between space-y-8">
           <div class="space-y-5">
             <div class="flex items-center gap-3">
-              <span class="px-2.5 py-1 bg-navy-abyss/80 border border-white/20 text-[10px] uppercase tracking-[0.22em] text-navy-ice">EAU DE MIST</span>
+              <span class="px-2.5 py-1 bg-navy-abyss/80 border border-white/20 text-[10px] uppercase tracking-[0.22em] text-navy-ice">SCENTED MASTIC</span>
               <span class="text-white/25">|</span>
-              <span class="font-arabic text-xl text-white">إيجنيوس</span>
+              <span class="font-arabic text-xl text-white">مستكة معطرة</span>
             </div>
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.06]">IGNEUS Eau de Mist</h1>
-            <p class="text-sm sm:text-base text-navy-ice leading-relaxed font-light max-w-lg">A nocturnal, smoky oud and bergamot room and linen mist housed in a smoked navy-black glass atomizer.</p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.06]">Scented Mastic Gems</h1>
+            <p class="text-sm sm:text-base text-navy-ice leading-relaxed font-light max-w-lg">Botanical mastic resin infused with fine perfume oils and molded into crisp geometric pieces for clean, low-smoke electric or charcoal warming.</p>
           </div>
           <div class="space-y-6 pt-6 border-t border-white/15">
             <div class="flex items-baseline justify-between">
               <span class="text-[10px] uppercase tracking-[0.22em] text-navy-steel">PRICE (ETB)</span>
-              <span class="font-serif text-2xl sm:text-3xl text-white">1,800 ETB</span>
+              <span class="font-serif text-2xl sm:text-3xl text-white">From 950 ETB</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button onclick="addToCart('igneus-eau-de-mist')" class="h-12 px-6 bg-white text-navy-abyss text-xs uppercase tracking-[0.2em] font-semibold hover:bg-navy-ice transition-colors">ADD TO BAG</button>
-              <button onclick="openQuickView('igneus-eau-de-mist')" class="h-12 px-6 glass-card text-white text-xs uppercase tracking-[0.2em] font-medium">VIEW SPECS</button>
+              <button onclick="addToCart('scented-mastic-gems')" class="h-12 px-6 bg-white text-navy-abyss text-xs uppercase tracking-[0.2em] font-semibold hover:bg-navy-ice transition-colors">ADD TO BAG</button>
+              <button onclick="openQuickView('scented-mastic-gems')" class="h-12 px-6 glass-card text-white text-xs uppercase tracking-[0.2em] font-medium">VIEW SPECS</button>
             </div>
           </div>
         </div>
@@ -340,21 +344,21 @@
             </div>
           </button>
           <button onclick="goToSlide(1)" class="text-left group focus:outline-none space-y-2">
-            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-navy-steel group-hover:text-navy-ice">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-white">
               <span>02</span>
               <span class="hidden sm:inline truncate ml-2">Scented Mastic Gems</span>
             </div>
             <div class="w-full h-[2px] bg-white/15 overflow-hidden">
-              <div class="h-full bg-white w-0 "></div>
+              <div class="h-full bg-white slide-progress-active "></div>
             </div>
           </button>
           <button onclick="goToSlide(2)" class="text-left group focus:outline-none space-y-2">
-            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-white">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-navy-steel group-hover:text-navy-ice">
               <span>03</span>
               <span class="hidden sm:inline truncate ml-2">IGNEUS Eau de Mist</span>
             </div>
             <div class="w-full h-[2px] bg-white/15 overflow-hidden">
-              <div class="h-full bg-white slide-progress-active "></div>
+              <div class="h-full bg-white w-0 "></div>
             </div>
           </button></div>
       </div>
@@ -926,11 +930,11 @@
             <div class="pt-4 border-t border-white/15 space-y-1 text-[11px]">
               <div class="flex justify-between">
                 <span class="text-navy-steel uppercase tracking-[0.16em]">Active File SHA:</span>
-                <span id="gh-sha-display" class="text-white font-mono text-[10px]">None</span>
+                <span id="gh-sha-display" class="text-white font-mono text-[10px]">59a57fcbd9...</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-navy-steel uppercase tracking-[0.16em]">Last Sync:</span>
-                <span id="gh-last-sync-display" class="text-white">5:43:15 PM</span>
+                <span id="gh-last-sync-display" class="text-white">5:48:24 PM</span>
               </div>
             </div>
           </div>
@@ -1126,7 +1130,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 glass-panel p-6 space-y-4">
             <h2 class="font-serif text-2xl text-white border-b border-white/15 pb-3">Add / Edit Hero Slide</h2>
-            <input type="hidden" id="slide-index-edit">
+            <input type="hidden" id="slide-index-edit" value="">
             <input id="slide-tag" type="text" placeholder="Tag (e.g. SIGNATURE BAKHOOR)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white">
             <div class="grid grid-cols-2 gap-3">
               <input id="slide-title" type="text" placeholder="Title" class="h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white">
@@ -1468,14 +1472,14 @@
   ],
   "heroSlides": [
     {
-      "productId": "maamoul-dossari",
       "tag": "SIGNATURE DARK BAKHOOR",
       "title": "Ma'amoul Dossari",
       "arabic": "معمول دوسري",
-      "description": "Hand-rolled bakhoor spheres steeped in aged oud oils, powdered sandalwood, and smoked resins—now available in NALA’s larger signature dark navy glass jar.",
       "priceLabel": "From 1,450 ETB",
-      "visualType": "dossari-jar",
-      "imageUrl": ""
+      "productId": "maamoul-dossari",
+      "imageUrl": "https://drive.google.com/thumbnail?id=19Z9zOoZgQClj4_5eDwqX6DwsW7uz54nX&sz=w1600",
+      "description": "Hand-rolled bakhoor spheres steeped in aged oud oils, powdered sandalwood, and smoked resins—now available in NALA’s larger signature dark navy glass jar.",
+      "visualType": "dossari-jar"
     },
     {
       "productId": "scented-mastic-gems",
