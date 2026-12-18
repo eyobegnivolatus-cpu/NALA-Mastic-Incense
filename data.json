@@ -150,29 +150,6 @@
       ],
       "visualType": "resin-shavings",
       "imageUrl": ""
-    },
-    {
-      "id": "nala-discovery-gift-box",
-      "code": "NALA // 06",
-      "name": "NALA Discovery Gift Box",
-      "arabic": "طقم هدايا نالا",
-      "category": "burners",
-      "subtitle": "3-Piece Curated Set",
-      "notes": [
-        "Ma'amoul Dossari",
-        "Scented Mastic",
-        "IGNEUS / Burner"
-      ],
-      "description": "A complete 3-piece curated introduction to NALA’s signature formulations for gifting in Addis Ababa.",
-      "burnGuide": "Includes printed bilingual ritual guide card inside the presentation box.",
-      "variants": [
-        {
-          "label": "3-Piece Curated Set",
-          "price": 3400
-        }
-      ],
-      "visualType": "gift-box",
-      "imageUrl": ""
     }
   ],
   "heroSlides": [
