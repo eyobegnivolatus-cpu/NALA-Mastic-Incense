@@ -165,7 +165,7 @@
 
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>PRODUCT REMOVED</span><span class="text-navy-ice">OK</span></div><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>PRODUCT SAVED (PUSH TO PUBLISH)</span><span class="text-navy-ice">OK</span></div></div>
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>PRODUCT REMOVED</span><span class="text-navy-ice">OK</span></div><div class="pointer-events-auto glass-panel bg-navy-deep/95 text-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] flex items-center justify-between gap-3"><span>SLIDE SAVED (PUSH TO PUBLISH)</span><span class="text-navy-ice">OK</span></div></div>
 
   <!-- ===================================================================== -->
   <!-- VIEW 1: STOREFRONT (#store)                                           -->
@@ -819,10 +819,10 @@
         <button onclick="switchAdminTab('announcements')" data-tab="announcements" class="admin-tab px-5 py-3.5 text-[11px] uppercase tracking-[0.18em] font-medium border-l border-white/15 text-white hover:bg-white/10 transition-colors">
           2. ANNOUNCEMENTS
         </button>
-        <button onclick="switchAdminTab('products')" data-tab="products" class="admin-tab px-5 py-3.5 text-[11px] uppercase tracking-[0.18em] font-semibold border-l border-white/15 bg-white text-navy-abyss transition-colors">
+        <button onclick="switchAdminTab('products')" data-tab="products" class="admin-tab px-5 py-3.5 text-[11px] uppercase tracking-[0.18em] font-medium border-l border-white/15 text-white hover:bg-white/10 transition-colors">
           3. PRODUCTS
         </button>
-        <button onclick="switchAdminTab('slides')" data-tab="slides" class="admin-tab px-5 py-3.5 text-[11px] uppercase tracking-[0.18em] font-medium border-l border-white/15 text-white hover:bg-white/10 transition-colors">
+        <button onclick="switchAdminTab('slides')" data-tab="slides" class="admin-tab px-5 py-3.5 text-[11px] uppercase tracking-[0.18em] font-semibold border-l border-white/15 bg-white text-navy-abyss transition-colors">
           4. HERO SLIDESHOW
         </button>
         <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab px-5 py-3.5 text-[11px] uppercase tracking-[0.18em] font-medium border-l border-white/15 text-white hover:bg-white/10 transition-colors">
@@ -915,11 +915,11 @@
             <div class="pt-4 border-t border-white/15 space-y-1 text-[11px]">
               <div class="flex justify-between">
                 <span class="text-navy-steel uppercase tracking-[0.16em]">Active File SHA:</span>
-                <span id="gh-sha-display" class="text-white font-mono text-[10px]">d32aff5c50...</span>
+                <span id="gh-sha-display" class="text-white font-mono text-[10px]">0555111fd9...</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-navy-steel uppercase tracking-[0.16em]">Last Sync:</span>
-                <span id="gh-last-sync-display" class="text-white">5:49:06 PM</span>
+                <span id="gh-last-sync-display" class="text-white">5:51:42 PM</span>
               </div>
             </div>
           </div>
@@ -1003,7 +1003,7 @@
       </div>
 
       <!-- Tab 3: Products -->
-      <div id="admin-tab-products" class="admin-panel space-y-6">
+      <div id="admin-tab-products" class="admin-panel space-y-6 hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 glass-panel p-6 space-y-4">
             <h2 class="font-serif text-2xl text-white border-b border-white/15 pb-3">Add / Edit Product</h2>
@@ -1111,7 +1111,7 @@
       </div>
 
       <!-- Tab 4: Hero Slideshow -->
-      <div id="admin-tab-slides" class="admin-panel space-y-6 hidden">
+      <div id="admin-tab-slides" class="admin-panel space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 glass-panel p-6 space-y-4">
             <h2 class="font-serif text-2xl text-white border-b border-white/15 pb-3">Add / Edit Hero Slide</h2>
@@ -1467,14 +1467,14 @@
       "visualType": "dossari-jar"
     },
     {
-      "productId": "scented-mastic-gems",
       "tag": "SCENTED MASTIC",
       "title": "Scented Mastic Gems",
       "arabic": "مستكة معطرة",
-      "description": "Botanical mastic resin infused with fine perfume oils and molded into crisp geometric pieces for clean, low-smoke electric or charcoal warming.",
       "priceLabel": "From 950 ETB",
-      "visualType": "mastic-gems",
-      "imageUrl": ""
+      "productId": "scented-mastic-gems",
+      "imageUrl": "https://drive.google.com/thumbnail?id=10yQ4rRGorgJBiYdhI3bH_fm4AWYMY8pV&sz=w1600",
+      "description": "Botanical mastic resin infused with fine perfume oils and molded into crisp geometric pieces for clean, low-smoke electric or charcoal warming.",
+      "visualType": "dossari-jar"
     },
     {
       "productId": "igneus-eau-de-mist",
