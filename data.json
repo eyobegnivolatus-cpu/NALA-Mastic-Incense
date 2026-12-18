@@ -88,27 +88,22 @@
     },
     {
       "id": "igneus-eau-de-mist",
-      "code": "NALA // 03",
+      "code": "NALA // ITEM",
       "name": "IGNEUS Eau de Mist",
       "arabic": "عطر إغنيوس",
       "category": "mists",
-      "subtitle": "100ml Smoked Glass Atomizer",
-      "notes": [
-        "Smoky Oud",
-        "Bergamot",
-        "Black Pepper",
-        "Vetiver"
-      ],
-      "description": "A dry, nocturnal fragrance mist housed in a smoked navy-black glass atomizer. Formulated to layer with bakhoor smoke.",
-      "burnGuide": "Mist 20 cm from textiles or hair prior to incense fumigation for long-lasting sillage.",
+      "subtitle": "100ml Atomizer",
+      "notes": [],
+      "description": "A dry, nocturnal fragrance mist housed in a smoked navy black glass atomizer.",
+      "burnGuide": "Warm gently using charcoal or an electric diffuser.",
       "variants": [
         {
           "label": "100ml Atomizer",
-          "price": 1800
+          "price": 2000
         }
       ],
-      "visualType": "igneus-bottle",
-      "imageUrl": ""
+      "visualType": "dossari-jar",
+      "imageUrl": "https://drive.google.com/thumbnail?id=1VZcjtPhGPXGhGDy7kjRXWPpebMG0yGa0&sz=w1600"
     },
     {
       "id": "architectural-ceramic-mabkhara",
