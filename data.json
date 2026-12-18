@@ -106,29 +106,6 @@
       "imageUrl": "https://drive.google.com/thumbnail?id=1VZcjtPhGPXGhGDy7kjRXWPpebMG0yGa0&sz=w1600"
     },
     {
-      "id": "architectural-ceramic-mabkhara",
-      "code": "NALA // 04",
-      "name": "Architectural Ceramic Mabkhara",
-      "arabic": "مبخرة سيراميك",
-      "category": "burners",
-      "subtitle": "Matte White & Navy Glaze Burner",
-      "notes": [
-        "Matte White Ceramic",
-        "Deep Navy Glaze",
-        "Steel Insert"
-      ],
-      "description": "Sculptural matte-white and deep-navy glazed ceramic burner engineered with sharp proportions and a removable brushed steel bowl.",
-      "burnGuide": "Suitable for charcoal discs with bakhoor or foil-lined indirect mastic warming.",
-      "variants": [
-        {
-          "label": "Ceramic Burner",
-          "price": 2100
-        }
-      ],
-      "visualType": "ceramic-burner",
-      "imageUrl": ""
-    },
-    {
       "id": "dark-resin-bakhoor-shavings",
       "code": "NALA // 05",
       "name": "Dark Resin Bakhoor Shavings",
