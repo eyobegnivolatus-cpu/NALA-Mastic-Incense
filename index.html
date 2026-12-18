@@ -8,45 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- Admin Password Gate Modal -->
-  <div id="admin-gate-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="admin-gate-title">
-    <div onclick="closeAdminGate()" class="fixed inset-0 bg-navy-abyss/85 backdrop-blur-md"></div>
-    <div class="fixed inset-0 flex items-center justify-center p-4 pointer-events-none">
-      <form onsubmit="submitAdminGate(event)" class="pointer-events-auto glass-panel bg-navy-deep/95 max-w-md w-full p-6 sm:p-8 space-y-5 border border-white/20">
-        <div class="flex items-start justify-between border-b border-white/15 pb-4">
-          <div>
-            <span class="block text-[10px] uppercase tracking-[0.24em] text-navy-steel">RESTRICTED CONSOLE</span>
-            <h2 id="admin-gate-title" class="font-serif text-3xl text-white mt-1">Admin Access</h2>
-          </div>
-          <button type="button" onclick="closeAdminGate()" class="px-3 py-1.5 glass-card text-[10px] uppercase tracking-[0.18em] text-navy-ice hover:text-white">
-            ESC
-          </button>
-        </div>
-
-        <div class="space-y-2">
-          <label for="admin-passcode-input" class="block text-[10px] uppercase tracking-[0.2em] text-navy-ice">Passcode</label>
-          <input
-            id="admin-passcode-input"
-            type="password"
-            autocomplete="current-password"
-            placeholder="Enter passcode"
-            class="w-full h-11 px-3.5 bg-navy-abyss/90 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white"
-          />
-          <p id="admin-gate-error" class="hidden text-[11px] text-rose-300 tracking-[0.06em]">Invalid passcode.</p>
-        </div>
-
-        <div class="flex gap-2.5 pt-1">
-          <button type="submit" class="flex-1 h-11 bg-white text-navy-abyss text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-navy-ice transition-colors">
-            UNLOCK
-          </button>
-          <button type="button" onclick="closeAdminGate()" class="h-11 px-5 glass-card text-white text-[11px] uppercase tracking-[0.18em]">
-            CANCEL
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     tailwind.config = {
       theme: {
@@ -168,6 +129,47 @@
   </style>
 </head>
 <body class="navy-atmosphere font-sans antialiased text-white selection:bg-white selection:text-navy-abyss overflow-x-hidden min-h-screen">
+
+  <!-- Admin Password Gate Modal -->
+  <div id="admin-gate-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="admin-gate-title">
+    <div onclick="closeAdminGate()" class="fixed inset-0 bg-navy-abyss/85 backdrop-blur-md"></div>
+    <div class="fixed inset-0 flex items-center justify-center p-4 pointer-events-none">
+      <form onsubmit="submitAdminGate(event)" class="pointer-events-auto glass-panel bg-navy-deep/95 max-w-md w-full p-6 sm:p-8 space-y-5 border border-white/20">
+        <div class="flex items-start justify-between border-b border-white/15 pb-4">
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.24em] text-navy-steel">RESTRICTED CONSOLE</span>
+            <h2 id="admin-gate-title" class="font-serif text-3xl text-white mt-1">Admin Access</h2>
+          </div>
+          <button type="button" onclick="closeAdminGate()" class="px-3 py-1.5 glass-card text-[10px] uppercase tracking-[0.18em] text-navy-ice hover:text-white">
+            ESC
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <label for="admin-passcode-input" class="block text-[10px] uppercase tracking-[0.2em] text-navy-ice">Passcode</label>
+          <input
+            id="admin-passcode-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter passcode"
+            class="w-full h-11 px-3.5 bg-navy-abyss/90 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white"
+          />
+          <p id="admin-gate-error" class="hidden text-[11px] text-rose-300 tracking-[0.06em]">Invalid passcode.</p>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="submit" class="flex-1 h-11 bg-white text-navy-abyss text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-navy-ice transition-colors">
+            UNLOCK
+          </button>
+          <button type="button" onclick="closeAdminGate()" class="h-11 px-5 glass-card text-white text-[11px] uppercase tracking-[0.18em]">
+            CANCEL
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
@@ -520,6 +522,11 @@
               </p>
             </div>
 
+            <label class="flex items-center gap-2.5 text-xs text-navy-ice cursor-pointer pt-1">
+              <input id="gh-auto-sync" type="checkbox" checked onchange="saveGitHubConfig()" class="accent-white w-4 h-4" />
+              <span>Auto-sync changes to GitHub (debounced) &amp; keep saved locally until deleted</span>
+            </label>
+
             <div class="flex flex-wrap gap-3 pt-2">
               <button onclick="saveGitHubConfig(); pullFromGitHub();" class="h-11 px-5 glass-card text-white text-[11px] uppercase tracking-[0.18em] font-medium hover:bg-white hover:text-navy-abyss transition-colors">
                 TEST CONNECTION &amp; PULL
@@ -625,7 +632,13 @@
             </div>
             <input id="prod-sizes" type="text" placeholder="Sizes (comma separated, e.g. 250g Jar, 500g Jar)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
             <input id="prod-notes" type="text" placeholder="Notes (comma separated, e.g. Aged Oud, Rose)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
-            <input id="prod-image" type="text" placeholder="Image URL (optional)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
+            <div class="space-y-2">
+              <input id="prod-image" type="text" placeholder="Image URL (auto-filled on device upload)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
+              <div class="flex items-center gap-2">
+                <input id="prod-image-file" type="file" accept="image/*" onchange="handleDeviceImageUpload(this, 'prod-image', 'prod-upload-status', 'products')" class="block w-full text-[11px] text-navy-ice file:mr-3 file:h-9 file:px-3 file:border file:border-white/20 file:bg-navy-abyss file:text-white file:text-[10px] file:uppercase file:tracking-[0.16em] cursor-pointer" />
+              </div>
+              <p id="prod-upload-status" class="text-[10px] uppercase tracking-[0.14em] text-navy-steel">Pick a photo from your device to upload to GitHub.</p>
+            </div>
             <textarea id="prod-desc" rows="3" placeholder="Description..." class="w-full p-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white"></textarea>
             <div class="flex gap-2 pt-2">
               <button onclick="saveProduct()" class="flex-1 h-10 bg-white text-navy-abyss text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-navy-ice">SAVE PRODUCT</button>
@@ -655,7 +668,13 @@
               <input id="slide-price" type="text" placeholder="Price Label (e.g. 1,450 ETB)" class="h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
               <input id="slide-product-id" type="text" placeholder="Linked Product ID" class="h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
             </div>
-            <input id="slide-image" type="text" placeholder="Custom Image URL (optional)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
+            <div class="space-y-2">
+              <input id="slide-image" type="text" placeholder="Custom Image URL (auto-filled on device upload)" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white" />
+              <div class="flex items-center gap-2">
+                <input id="slide-image-file" type="file" accept="image/*" onchange="handleDeviceImageUpload(this, 'slide-image', 'slide-upload-status', 'slides')" class="block w-full text-[11px] text-navy-ice file:mr-3 file:h-9 file:px-3 file:border file:border-white/20 file:bg-navy-abyss file:text-white file:text-[10px] file:uppercase file:tracking-[0.16em] cursor-pointer" />
+              </div>
+              <p id="slide-upload-status" class="text-[10px] uppercase tracking-[0.14em] text-navy-steel">Pick a photo from your device to upload to GitHub.</p>
+            </div>
             <textarea id="slide-desc" rows="3" placeholder="Slide description..." class="w-full p-3 bg-navy-abyss/80 border border-white/20 text-xs text-white placeholder-navy-steel focus:outline-none focus:border-white"></textarea>
             <div class="flex gap-2 pt-2">
               <button onclick="saveSlide()" class="flex-1 h-10 bg-white text-navy-abyss text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-navy-ice">SAVE SLIDE</button>
@@ -932,15 +951,37 @@
     // STATE MANAGEMENT
     // =========================================================================
     let storeData = JSON.parse(JSON.stringify(DEFAULT_STORE_DATA));
+    const STORE_STORAGE_KEY = 'nala_store_data_v1';
+    let autoSyncTimer = null;
     let ghConfig = {
       owner: '',
       repo: '',
       branch: 'main',
       path: 'data.json',
       token: '',
+      autoSync: true,
       sha: null,
       lastSynced: null
     };
+
+    function persistLocalStoreData() {
+      try {
+        localStorage.setItem(STORE_STORAGE_KEY, JSON.stringify(storeData));
+      } catch (_) {}
+    }
+
+    function loadLocalStoreData() {
+      try {
+        const raw = localStorage.getItem(STORE_STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.products) && parsed.settings) {
+          storeData = parsed;
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
     let isDirty = false;
     let isConnected = false;
     let activeFilter = 'all';
@@ -974,6 +1015,8 @@
       ghConfig.branch = sessionStorage.getItem('nala_gh_branch') || 'main';
       ghConfig.path = sessionStorage.getItem('nala_gh_path') || 'data.json';
       ghConfig.token = sessionStorage.getItem('nala_gh_token') || '';
+      const savedAuto = sessionStorage.getItem('nala_gh_auto_sync');
+      ghConfig.autoSync = savedAuto === null ? true : savedAuto === '1';
 
       const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
       setVal('gh-owner', ghConfig.owner);
@@ -981,6 +1024,8 @@
       setVal('gh-branch', ghConfig.branch);
       setVal('gh-path', ghConfig.path);
       setVal('gh-token', ghConfig.token);
+      const autoEl = document.getElementById('gh-auto-sync');
+      if (autoEl) autoEl.checked = ghConfig.autoSync;
     }
 
     function saveGitHubConfig() {
@@ -989,18 +1034,105 @@
       ghConfig.branch = document.getElementById('gh-branch').value.trim() || 'main';
       ghConfig.path = document.getElementById('gh-path').value.trim() || 'data.json';
       ghConfig.token = document.getElementById('gh-token').value.trim();
+      const autoEl = document.getElementById('gh-auto-sync');
+      ghConfig.autoSync = autoEl ? !!autoEl.checked : true;
 
       sessionStorage.setItem('nala_gh_owner', ghConfig.owner);
       sessionStorage.setItem('nala_gh_repo', ghConfig.repo);
       sessionStorage.setItem('nala_gh_branch', ghConfig.branch);
       sessionStorage.setItem('nala_gh_path', ghConfig.path);
       sessionStorage.setItem('nala_gh_token', ghConfig.token);
+      sessionStorage.setItem('nala_gh_auto_sync', ghConfig.autoSync ? '1' : '0');
     }
 
     function markDirty() {
       isDirty = true;
+      persistLocalStoreData();
       updateSyncUI();
       renderAllStoreViews();
+      scheduleAutoSync();
+    }
+
+    function scheduleAutoSync() {
+      if (!ghConfig.autoSync || !ghConfig.owner || !ghConfig.repo || !ghConfig.token) return;
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => {
+        pushToGitHub({ silent: true });
+      }, 900);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const commaIdx = result.indexOf(',');
+          resolve({
+            dataUrl: result,
+            base64: commaIdx >= 0 ? result.slice(commaIdx + 1) : result
+          });
+        };
+        reader.onerror = () => reject(new Error('Failed to read image file'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageToGitHub(file, folder) {
+      saveGitHubConfig();
+      const safeName = (file.name || 'upload.jpg')
+        .toLowerCase()
+        .replace(/[^a-z0-9._-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      const repoPath = `assets/uploads/${folder}/${Date.now()}-${safeName}`;
+      const { dataUrl, base64 } = await fileToBase64(file);
+
+      if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
+        return { url: dataUrl, uploadedToGitHub: false, repoPath };
+      }
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${repoPath}`;
+      const res = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${ghConfig.token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: `Upload NALA ${folder} image: ${safeName}`,
+          content: base64,
+          branch: ghConfig.branch
+        })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `HTTP ${res.status}`);
+      }
+      const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/${encodeURIComponent(ghConfig.branch)}/${repoPath}`;
+      return { url: rawUrl, uploadedToGitHub: true, repoPath };
+    }
+
+    async function handleDeviceImageUpload(inputEl, targetInputId, statusId, folder) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById(statusId);
+      const targetEl = document.getElementById(targetInputId);
+      try {
+        if (statusEl) statusEl.textContent = 'UPLOADING IMAGE TO GITHUB...';
+        showToast('UPLOADING IMAGE TO GITHUB...');
+        const result = await uploadImageToGitHub(file, folder);
+        if (targetEl) targetEl.value = result.url;
+        if (result.uploadedToGitHub) {
+          if (statusEl) statusEl.textContent = `STORED ON GITHUB: ${result.repoPath}`;
+          showToast('IMAGE UPLOADED TO GITHUB');
+        } else {
+          if (statusEl) statusEl.textContent = 'PREVIEW SAVED LOCALLY — CONNECT GITHUB TO STORE FILE';
+          showToast('GITHUB NOT CONNECTED — USING LOCAL PREVIEW');
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `UPLOAD FAILED: ${err.message}`;
+        showToast(`IMAGE UPLOAD FAILED: ${err.message}`);
+      }
     }
 
     function updateSyncUI() {
@@ -1090,26 +1222,42 @@
       }
     }
 
+    async function refreshRemoteSha() {
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${ghConfig.path}?ref=${encodeURIComponent(ghConfig.branch)}`;
+      const res = await fetch(apiUrl, {
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${ghConfig.token}`
+        }
+      });
+      if (res.ok) {
+        const file = await res.json();
+        ghConfig.sha = file.sha || ghConfig.sha;
+      }
+    }
+
     // Admin API Push (PUT /repos/{owner}/{repo}/contents/{path})
-    async function pushToGitHub() {
+    async function pushToGitHub(opts = {}) {
+      const silent = !!opts.silent;
       saveGitHubConfig();
       if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
-        switchAdminTab('github');
-        showToast('SET REPO OWNER, NAME & TOKEN TO PUSH');
+        if (!silent) {
+          switchAdminTab('github');
+          showToast('SET REPO OWNER, NAME & TOKEN TO PUSH');
+        }
         return;
       }
       const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${ghConfig.path}`;
       const contentStr = JSON.stringify(storeData, null, 2);
-      const body = {
-        message: `Update NALA store data (${new Date().toISOString()})`,
-        content: utf8ToBase64(contentStr),
-        branch: ghConfig.branch
-      };
-      if (ghConfig.sha) body.sha = ghConfig.sha;
 
-      try {
-        showToast('COMMITTING CHANGES TO GITHUB...');
-        const res = await fetch(apiUrl, {
+      const sendPut = async () => {
+        const body = {
+          message: `Update NALA store data (${new Date().toISOString()})`,
+          content: utf8ToBase64(contentStr),
+          branch: ghConfig.branch
+        };
+        if (ghConfig.sha) body.sha = ghConfig.sha;
+        return fetch(apiUrl, {
           method: 'PUT',
           headers: {
             'Accept': 'application/vnd.github+json',
@@ -1118,6 +1266,15 @@
           },
           body: JSON.stringify(body)
         });
+      };
+
+      try {
+        if (!silent) showToast('COMMITTING CHANGES TO GITHUB...');
+        let res = await sendPut();
+        if (res.status === 409 || res.status === 422) {
+          await refreshRemoteSha();
+          res = await sendPut();
+        }
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
           throw new Error(err.message || `HTTP ${res.status}`);
@@ -1127,10 +1284,11 @@
         ghConfig.lastSynced = new Date().toLocaleTimeString();
         isConnected = true;
         isDirty = false;
+        persistLocalStoreData();
         updateSyncUI();
-        showToast('PUSHED & COMMITTED TO GITHUB');
+        if (!silent) showToast('PUSHED & COMMITTED TO GITHUB');
       } catch (err) {
-        showToast(`PUSH FAILED: ${err.message}`);
+        if (!silent) showToast(`PUSH FAILED: ${err.message}`);
       }
     }
 
@@ -2026,6 +2184,7 @@
         });
       }
 
+      loadLocalStoreData();
       initSelectedVariants();
       loadGitHubConfigFromSession();
       renderAllStoreViews();
