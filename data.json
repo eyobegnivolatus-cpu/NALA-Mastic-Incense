@@ -197,14 +197,14 @@
       "visualType": "dossari-jar"
     },
     {
-      "productId": "igneus-eau-de-mist",
       "tag": "EAU DE MIST",
       "title": "IGNEUS Eau de Mist",
       "arabic": "إيجنيوس",
-      "description": "A nocturnal, smoky oud and bergamot room and linen mist housed in a smoked navy-black glass atomizer.",
       "priceLabel": "1,800 ETB",
-      "visualType": "igneus-bottle",
-      "imageUrl": ""
+      "productId": "igneus-eau-de-mist",
+      "imageUrl": "https://drive.google.com/thumbnail?id=1VZcjtPhGPXGhGDy7kjRXWPpebMG0yGa0&sz=w1600",
+      "description": "A nocturnal, smoky oud and bergamot room and linen mist housed in a smoked navy-black glass atomizer.",
+      "visualType": "dossari-jar"
     }
   ]
 }
