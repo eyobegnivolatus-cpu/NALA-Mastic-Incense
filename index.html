@@ -527,6 +527,17 @@
               <span>Auto-sync every change directly to GitHub</span>
             </label>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <label class="flex items-center gap-2.5 text-xs text-navy-ice cursor-pointer">
+                <input id="gh-bake-html" type="checkbox" checked onchange="saveGitHubConfig()" class="accent-white w-4 h-4" />
+                <span>Also bake into HTML file on GitHub</span>
+              </label>
+              <div class="space-y-1">
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-navy-ice">HTML File Path</label>
+                <input id="gh-html-path" type="text" value="index.html" placeholder="index.html" onchange="saveGitHubConfig()" class="w-full h-10 px-3 bg-navy-abyss/80 border border-white/20 text-xs text-white focus:outline-none focus:border-white" />
+              </div>
+            </div>
+
             <div class="flex flex-wrap gap-3 pt-2">
               <button onclick="saveGitHubConfig(); pullFromGitHub();" class="h-11 px-5 glass-card text-white text-[11px] uppercase tracking-[0.18em] font-medium hover:bg-white hover:text-navy-abyss transition-colors">
                 TEST CONNECTION &amp; PULL
@@ -536,6 +547,9 @@
               </button>
               <button onclick="downloadDataJson()" class="h-11 px-5 glass-card text-navy-ice text-[11px] uppercase tracking-[0.18em] hover:text-white transition-colors">
                 DOWNLOAD data.json
+              </button>
+              <button onclick="downloadBakedHtml()" class="h-11 px-5 glass-card text-white text-[11px] uppercase tracking-[0.18em] hover:bg-white hover:text-navy-abyss transition-colors">
+                DOWNLOAD BAKED HTML
               </button>
             </div>
           </div>
@@ -959,6 +973,9 @@
       path: 'data.json',
       token: '',
       autoSync: true,
+      bakeHtml: true,
+      htmlPath: 'index.html',
+      htmlSha: null,
       sha: null,
       lastSynced: null
     };
@@ -1014,15 +1031,21 @@
       ghConfig.token = sessionStorage.getItem('nala_gh_token') || '';
       const savedAuto = sessionStorage.getItem('nala_gh_auto_sync');
       ghConfig.autoSync = savedAuto === null ? true : savedAuto === '1';
+      const savedBake = sessionStorage.getItem('nala_gh_bake_html');
+      ghConfig.bakeHtml = savedBake === null ? true : savedBake === '1';
+      ghConfig.htmlPath = sessionStorage.getItem('nala_gh_html_path') || 'index.html';
 
       const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
       setVal('gh-owner', ghConfig.owner);
       setVal('gh-repo', ghConfig.repo);
       setVal('gh-branch', ghConfig.branch);
       setVal('gh-path', ghConfig.path);
+      setVal('gh-html-path', ghConfig.htmlPath);
       setVal('gh-token', ghConfig.token);
       const autoEl = document.getElementById('gh-auto-sync');
       if (autoEl) autoEl.checked = ghConfig.autoSync;
+      const bakeEl = document.getElementById('gh-bake-html');
+      if (bakeEl) bakeEl.checked = ghConfig.bakeHtml;
     }
 
     function saveGitHubConfig() {
@@ -1033,13 +1056,19 @@
       ghConfig.token = document.getElementById('gh-token').value.trim();
       const autoEl = document.getElementById('gh-auto-sync');
       ghConfig.autoSync = autoEl ? !!autoEl.checked : true;
+      const bakeEl = document.getElementById('gh-bake-html');
+      ghConfig.bakeHtml = bakeEl ? !!bakeEl.checked : true;
+      const htmlPathEl = document.getElementById('gh-html-path');
+      ghConfig.htmlPath = (htmlPathEl && htmlPathEl.value.trim()) || 'index.html';
 
       sessionStorage.setItem('nala_gh_owner', ghConfig.owner);
       sessionStorage.setItem('nala_gh_repo', ghConfig.repo);
       sessionStorage.setItem('nala_gh_branch', ghConfig.branch);
       sessionStorage.setItem('nala_gh_path', ghConfig.path);
+      sessionStorage.setItem('nala_gh_html_path', ghConfig.htmlPath);
       sessionStorage.setItem('nala_gh_token', ghConfig.token);
       sessionStorage.setItem('nala_gh_auto_sync', ghConfig.autoSync ? '1' : '0');
+      sessionStorage.setItem('nala_gh_bake_html', ghConfig.bakeHtml ? '1' : '0');
     }
 
     function markDirty() {
@@ -1278,6 +1307,7 @@
         const data = await res.json();
         ghConfig.sha = data.content ? data.content.sha : ghConfig.sha;
         ghConfig.lastSynced = new Date().toLocaleTimeString();
+        await pushBakedHtmlToGitHub(silent);
         isConnected = true;
         isDirty = false;
         updateSyncUI();
@@ -1299,6 +1329,78 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('DOWNLOADED data.json');
+    }
+
+    function buildBakedHtmlString() {
+      const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(storeData, null, 2).replace(/<\/script>/gi, '<\\/script>');
+      const markerStart = 'const DEFAULT_STORE_DATA = ';
+      const markerEnd = '\n    // =========================================================================\n    // STATE MANAGEMENT';
+      const sIdx = docHtml.indexOf(markerStart);
+      const eIdx = docHtml.indexOf(markerEnd, sIdx);
+      if (sIdx === -1 || eIdx === -1) return docHtml;
+      return docHtml.slice(0, sIdx) + markerStart + serialized + ';' + docHtml.slice(eIdx);
+    }
+
+    function downloadBakedHtml() {
+      const baked = buildBakedHtmlString();
+      const blob = new Blob([baked], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('DOWNLOADED index.html WITH BAKED DATA');
+    }
+
+    async function pushBakedHtmlToGitHub(silent = false) {
+      if (!ghConfig.bakeHtml || !ghConfig.owner || !ghConfig.repo || !ghConfig.token) return;
+      const htmlPath = ghConfig.htmlPath || 'index.html';
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${htmlPath}`;
+
+      const getSha = async () => {
+        const res = await fetch(`${apiUrl}?ref=${encodeURIComponent(ghConfig.branch)}`, {
+          headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${ghConfig.token}` }
+        });
+        if (res.ok) {
+          const f = await res.json();
+          ghConfig.htmlSha = f.sha || ghConfig.htmlSha;
+        }
+      };
+
+      if (!ghConfig.htmlSha) await getSha();
+      const bakedStr = buildBakedHtmlString();
+      const sendHtmlPut = () => {
+        const body = {
+          message: `Bake NALA data into ${htmlPath} (${new Date().toISOString()})`,
+          content: utf8ToBase64(bakedStr),
+          branch: ghConfig.branch
+        };
+        if (ghConfig.htmlSha) body.sha = ghConfig.htmlSha;
+        return fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${ghConfig.token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+      };
+
+      let res = await sendHtmlPut();
+      if (res.status === 409 || res.status === 422) {
+        await getSha();
+        res = await sendHtmlPut();
+      }
+      if (res.ok) {
+        const d = await res.json();
+        ghConfig.htmlSha = d.content ? d.content.sha : ghConfig.htmlSha;
+        if (!silent) showToast(`BAKED INTO ${htmlPath.toUpperCase()} ON GITHUB`);
+      }
     }
 
     // =========================================================================
