@@ -5,19 +5,7 @@
     "instagram": "nala.incense",
     "location": "Addis Ababa, Ethiopia"
   },
-  "announcements": [
-    {
-      "id": "ann-1",
-      "title": "Ma’amoul Dossari — Larger Glass Jar",
-      "category": "NEW PRODUCT",
-      "date": "2026-12-18",
-      "message": "Our signature spiced oud Ma’amoul Dossari is now available in a 500g apothecary glass jar for Addis Ababa delivery.",
-      "ctaLabel": "SHOP COLLECTION",
-      "ctaLink": "#collection",
-      "showInBanner": true,
-      "published": true
-    }
-  ],
+  "announcements": [],
   "products": [
     {
       "id": "maamoul-dossari",
